@@ -1,672 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AMAAR MATH HUB ULTRA</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071226"><title>AMAAR MATH HUB</title>
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
-}
-
-body{
-background:#020617;
-color:white;
-overflow:hidden;
-}
-
-/* LOADER */
-
-#loader{
-position:fixed;
-width:100%;
-height:100vh;
-background:#020617;
-display:flex;
-justify-content:center;
-align-items:center;
-flex-direction:column;
-z-index:9999;
-}
-
-.loader-ring{
-width:260px;
-height:260px;
-border-radius:50%;
-border:5px solid #0ea5e9;
-box-shadow:0 0 80px #2563eb;
-display:flex;
-justify-content:center;
-align-items:center;
-animation:spin 4s linear infinite;
-}
-
-.loader-ring h1{
-font-size:40px;
-text-align:center;
-color:#38bdf8;
-text-shadow:0 0 20px #38bdf8;
-}
-
-@keyframes spin{
-100%{
-transform:rotate(360deg);
-}
-}
-
-.loading-bar{
-width:280px;
-height:10px;
-background:#111827;
-margin-top:30px;
-border-radius:20px;
-overflow:hidden;
-}
-
-.loading-bar div{
-height:100%;
-width:100%;
-background:linear-gradient(90deg,#2563eb,#7c3aed);
-animation:load 3s linear;
-}
-
-@keyframes load{
-0%{width:0;}
-100%{width:100%;}
-}
-
-/* MAIN */
-
-.main{
-display:none;
-height:100vh;
-}
-
-/* TOPBAR */
-
-.topbar{
-height:70px;
-background:#071226;
-display:flex;
-align-items:center;
-justify-content:space-between;
-padding:0 20px;
-border-bottom:1px solid #1e293b;
-}
-
-.logo{
-font-size:30px;
-font-weight:bold;
-color:#38bdf8;
-}
-
-.search{
-width:35%;
-padding:12px;
-border:none;
-border-radius:12px;
-background:#111827;
-color:white;
-}
-
-/* LAYOUT */
-
-.layout{
-display:flex;
-height:calc(100vh - 70px);
-}
-
-/* SIDEBAR */
-
-.sidebar{
-width:230px;
-background:#071226;
-padding:15px;
-overflow:auto;
-border-right:1px solid #1e293b;
-}
-
-.sidebar h2{
-margin-bottom:20px;
-color:#38bdf8;
-}
-
-.menu div{
-padding:15px;
-margin-bottom:12px;
-background:#111827;
-border-radius:14px;
-cursor:pointer;
-transition:.3s;
-}
-
-.menu div:hover{
-background:#2563eb;
-transform:translateX(5px);
-}
-
-/* CENTER */
-
-.center{
-flex:1;
-padding:20px;
-overflow:auto;
-}
-
-/* HERO */
-
-.hero{
-background:linear-gradient(135deg,#2563eb,#7c3aed);
-padding:30px;
-border-radius:25px;
-box-shadow:0 0 40px #2563eb;
-margin-bottom:20px;
-}
-
-.hero h1{
-font-size:42px;
-margin-bottom:10px;
-}
-
-.hero p{
-font-size:18px;
-}
-
-.stats{
-display:flex;
-gap:15px;
-margin-top:20px;
-flex-wrap:wrap;
-}
-
-.stat{
-background:rgba(255,255,255,.1);
-padding:15px;
-border-radius:18px;
-min-width:110px;
-text-align:center;
-backdrop-filter:blur(10px);
-}
-
-/* GRID */
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:15px;
-margin-top:20px;
-}
-
-.card{
-background:#0f172a;
-padding:20px;
-border-radius:22px;
-border:1px solid #1e293b;
-transition:.3s;
-box-shadow:0 0 10px rgba(37,99,235,.2);
-}
-
-.card:hover{
-transform:translateY(-5px);
-box-shadow:0 0 30px #2563eb;
-}
-
-/* FORMULAS */
-
-.formulas{
-margin-top:20px;
-background:#0f172a;
-padding:20px;
-border-radius:22px;
-}
-
-.formula{
-padding:14px;
-background:#111827;
-border-radius:12px;
-margin-top:10px;
-}
-
-/* CALCULATOR */
-
-.calc{
-margin-top:20px;
-background:#0f172a;
-padding:20px;
-border-radius:22px;
-}
-
-#screen{
-width:100%;
-height:65px;
-background:#111827;
-border:none;
-border-radius:12px;
-color:white;
-font-size:30px;
-padding:10px;
-text-align:right;
-margin-bottom:15px;
-}
-
-.buttons{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:10px;
-}
-
-.buttons button{
-padding:18px;
-font-size:18px;
-border:none;
-border-radius:12px;
-background:#1e293b;
-color:white;
-cursor:pointer;
-transition:.3s;
-}
-
-.buttons button:hover{
-background:#2563eb;
-}
-
-/* RIGHT BAR */
-
-.rightbar{
-width:320px;
-background:#071226;
-padding:15px;
-overflow:auto;
-border-left:1px solid #1e293b;
-}
-
-.box{
-background:#0f172a;
-padding:20px;
-border-radius:22px;
-margin-bottom:20px;
-}
-
-.box h2{
-margin-bottom:15px;
-color:#38bdf8;
-}
-
-.box input{
-width:100%;
-padding:12px;
-border:none;
-border-radius:12px;
-background:#111827;
-color:white;
-margin-bottom:10px;
-}
-
-.box button{
-width:100%;
-padding:12px;
-border:none;
-border-radius:12px;
-background:linear-gradient(90deg,#2563eb,#7c3aed);
-color:white;
-font-size:16px;
-cursor:pointer;
-}
-
-.answer{
-margin-top:10px;
-background:#111827;
-padding:12px;
-border-radius:12px;
-min-height:50px;
-}
-
-/* MOBILE */
-
-@media(max-width:1000px){
-
-body{
-overflow:auto;
-}
-
-.layout{
-width:1450px;
-}
-
-.main{
-overflow:auto;
-}
-
-}
-
-</style>
-</head>
-
+:root{--bg:#07111f;--panel:#101d30;--panel2:#17263b;--text:#f1f5f9;--muted:#9aabc0;--accent:#38bdf8;--line:#26374d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+body.light{--bg:#f1f5f9;--panel:#fff;--panel2:#e8eef6;--text:#142033;--muted:#64748b;--accent:#0369a1;--line:#d6dfeb}
+header{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:.3px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1.5px;margin-top:3px}
+main{max-width:1000px;margin:auto;padding:18px 16px 100px}.view{display:none}.view.active{display:block}
+.welcome{padding:24px;border-radius:22px;background:linear-gradient(135deg,#075985,#4338ca);margin:4px 0 20px}
+.welcome h1{font-size:27px;margin:0 0 8px}.welcome p{margin:0;color:#e0f2fe}
+.section-title{font-size:19px;margin:22px 0 12px}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;min-height:112px;text-align:left;color:var(--text);cursor:pointer}
+.tile .emoji{font-size:25px;display:block;margin-bottom:12px}.tile b{font-size:15px}.tile p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
+.panel h2{font-size:18px;margin:0 0 12px}.formula{background:var(--panel2);padding:12px;border-radius:10px;margin:8px 0;line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer}
+.action{background:#0369a1;color:white;border:0;padding:12px 15px;border-radius:11px}
+.search{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);margin:10px 0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+.nav-btn{border:0;background:transparent;color:var(--muted);padding:5px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav-btn span{font-size:20px}.nav-btn.active{color:var(--accent);font-weight:bold}
+.calc-screen{width:100%;padding:17px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:26px;text-align:right;margin-bottom:12px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.calc-grid button{padding:17px 5px;border:0;border-radius:12px;background:var(--panel2);color:var(--text);font-size:18px}.calc-grid button.equal{background:#0369a1;color:white}
+.setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+a{color:var(--accent)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome h1{font-size:34px}.bottom-nav{left:50%;transform:translateX(-50%);width:min(600px,100%);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+</style></head>
 <body>
-
-<!-- LOADER -->
-
-<div id="loader">
-
-<div class="loader-ring">
-<h1>AMAAR<br>MATH HUB</h1>
-</div>
-
-<div class="loading-bar">
-<div></div>
-</div>
-
-</div>
-
-<!-- MAIN -->
-
-<div class="main" id="main">
-
-<!-- TOPBAR -->
-
-<div class="topbar">
-
-<div class="logo">AMAAR MATH HUB</div>
-
-<input class="search" placeholder="Search formulas, chapters, topics...">
-
-</div>
-
-<div class="layout">
-
-<!-- LEFT -->
-
-<div class="sidebar">
-
-<h2>MAIN MENU</h2>
-
-<div class="menu">
-
-<div>🏠 Dashboard</div>
-<div><a href="trigonometry.html" style="color:inherit;text-decoration:none;display:block">📘 Trigonometry</a></div>
-<div>📗 Algebra</div>
-<div>📕 Geometry</div>
-<div>📙 Mensuration</div>
-<div>📊 Statistics</div>
-<div>📈 Calculus</div>
-<div>🧮 Calculator</div>
-<div>📉 Graph Plotter</div>
-
-</div>
-
-</div>
-
-<!-- CENTER -->
-
-<div class="center">
-
-<div class="hero">
-
-<h1>Welcome Back, Amaar 👋</h1>
-
-<p>Your Ultra AI Mathematics Dashboard 🚀</p>
-
-<div class="stats">
-
-<div class="stat">
-<h2>12</h2>
-<p>Topics</p>
-</div>
-
-<div class="stat">
-<h2>250</h2>
-<p>Solved</p>
-</div>
-
-<div class="stat">
-<h2>99%</h2>
-<p>Accuracy</p>
-</div>
-
-<div class="stat">
-<h2>20</h2>
-<p>Streak</p>
-</div>
-
-</div>
-
-</div>
-
-<!-- CARDS -->
-
+<header><div class="brand">AMAAR MATH HUB<small>LEARN • PRACTISE • MASTER</small></div><div style="font-size:21px">📐</div></header>
+<main>
+<section id="home" class="view active">
+<div class="welcome"><h1>Welcome to Math Hub 👋</h1><p>Your mathematics learning space — from basics to advanced.</p></div>
+<h2 class="section-title">Explore Mathematics</h2>
 <div class="grid">
-
-<div class="card">
-<h2>📘 Trigonometry</h2>
-<p>sin²θ + cos²θ = 1</p>
+<button class="tile" onclick="location.href='trigonometry.html'"><span class="emoji">📘</span><b>Trigonometry</b><p>Class 9–12 formulas</p></button>
+<button class="tile" onclick="openTab('topics')"><span class="emoji">📗</span><b>Algebra</b><p>Identities and equations</p></button>
+<button class="tile" onclick="openTab('topics')"><span class="emoji">📐</span><b>Geometry</b><p>Shapes and theorems</p></button>
+<button class="tile" onclick="openTab('topics')"><span class="emoji">📦</span><b>Mensuration</b><p>Area, surface area, volume</p></button>
+<button class="tile" onclick="openTab('topics')"><span class="emoji">📊</span><b>Statistics</b><p>Data and probability</p></button>
+<button class="tile" onclick="openTab('topics')"><span class="emoji">∫</span><b>Calculus</b><p>Limits, derivatives, integrals</p></button>
 </div>
-
-<div class="card">
-<h2>📗 Algebra</h2>
-<p>(a+b)² = a²+2ab+b²</p>
-</div>
-
-<div class="card">
-<h2>📕 Geometry</h2>
-<p>Area = πr²</p>
-</div>
-
-<div class="card">
-<h2>📙 Mensuration</h2>
-<p>Volume = l×b×h</p>
-</div>
-
-<div class="card">
-<h2>📊 Statistics</h2>
-<p>Mean = Sum/Total</p>
-</div>
-
-<div class="card">
-<h2>📈 Calculus</h2>
-<p>d/dx(x²)=2x</p>
-</div>
-
-</div>
-
-<!-- FORMULAS -->
-
-<div class="formulas">
-
-<h2>Quick Formulas</h2>
-
-<div class="formula">sin²θ + cos²θ = 1</div>
-<div class="formula">tanθ = sinθ/cosθ</div>
-<div class="formula">a²+b²=c²</div>
-<div class="formula">Area of Circle = πr²</div>
-
-</div>
-
-<!-- CALCULATOR -->
-
-<div class="calc">
-
-<input id="screen">
-
-<div class="buttons">
-
-<button onclick="press('sin(')">sin</button>
-<button onclick="press('cos(')">cos</button>
-<button onclick="press('tan(')">tan</button>
-<button onclick="press('log(')">log</button>
-<button onclick="press('ln(')">ln</button>
-
-<button onclick="press('7')">7</button>
-<button onclick="press('8')">8</button>
-<button onclick="press('9')">9</button>
-<button onclick="press('/')">÷</button>
-<button onclick="press('sqrt(')">√</button>
-
-<button onclick="press('4')">4</button>
-<button onclick="press('5')">5</button>
-<button onclick="press('6')">6</button>
-<button onclick="press('*')">×</button>
-<button onclick="press('^')">^</button>
-
-<button onclick="press('1')">1</button>
-<button onclick="press('2')">2</button>
-<button onclick="press('3')">3</button>
-<button onclick="press('-')">-</button>
-<button onclick="press('pi')">π</button>
-
-<button onclick="press('0')">0</button>
-<button onclick="press('.')">.</button>
-<button onclick="calculate()">=</button>
-<button onclick="press('+')">+</button>
-<button onclick="clearScreen()">C</button>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- RIGHT -->
-
-<div class="rightbar">
-
-<div class="box">
-
-<h2>🤖 AI Solver</h2>
-
-<input id="mathInput" placeholder="Enter question">
-
-<button onclick="solveMath()">Solve</button>
-
-<div class="answer" id="mathAnswer"></div>
-
-</div>
-
-<div class="box">
-
-<h2>💬 AI Chat</h2>
-
-<input id="chatInput" placeholder="Type message">
-
-<button onclick="chatAI()">Chat</button>
-
-<div class="answer" id="chatAnswer"></div>
-
-</div>
-
-<div class="box">
-
-<h2>🔎 Smart Search</h2>
-
-<input id="searchInput" placeholder="Search anything">
-
-<button onclick="smartSearch()">Search</button>
-
-<div class="answer" id="searchAnswer"></div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
+<div class="panel"><h2>⚡ Quick Formula</h2><div class="formula">sin²θ + cos²θ = 1</div><div class="formula">(a+b)² = a² + 2ab + b²</div><div class="formula">Area of circle = πr²</div></div>
+</section>
+<section id="topics" class="view">
+<h1>📚 All Topics</h1><p class="muted">Choose a topic to start learning.</p>
+<div class="grid">
+<button class="tile" onclick="location.href='trigonometry.html'"><span class="emoji">📘</span><b>Trigonometry</b><p>Open formula library →</p></button>
+<div class="tile"><span class="emoji">📗</span><b>Algebra</b><p>Coming soon</p></div>
+<div class="tile"><span class="emoji">📐</span><b>Geometry</b><p>Coming soon</p></div>
+<div class="tile"><span class="emoji">📦</span><b>Mensuration</b><p>Coming soon</p></div>
+<div class="tile"><span class="emoji">📊</span><b>Statistics</b><p>Coming soon</p></div>
+<div class="tile"><span class="emoji">∫</span><b>Calculus</b><p>Coming soon</p></div>
+</div></section>
+<section id="calculator" class="view"><h1>🧮 Calculator</h1><p class="muted">Basic calculator</p><div class="panel"><input id="screen" class="calc-screen" value="0" readonly><div class="calc-grid">
+<button onclick="clearCalc()">AC</button><button onclick="delCalc()">DEL</button><button onclick="pressCalc('%')">%</button><button onclick="pressCalc('/')">÷</button>
+<button onclick="pressCalc('7')">7</button><button onclick="pressCalc('8')">8</button><button onclick="pressCalc('9')">9</button><button onclick="pressCalc('*')">×</button>
+<button onclick="pressCalc('4')">4</button><button onclick="pressCalc('5')">5</button><button onclick="pressCalc('6')">6</button><button onclick="pressCalc('-')">−</button>
+<button onclick="pressCalc('1')">1</button><button onclick="pressCalc('2')">2</button><button onclick="pressCalc('3')">3</button><button onclick="pressCalc('+')">+</button>
+<button onclick="pressCalc('0')">0</button><button onclick="pressCalc('.')">.</button><button onclick="pressCalc('(')">(</button><button onclick="pressCalc(')')">)</button>
+<button class="equal" style="grid-column:span 4" onclick="calculateCalc()">=</button>
+</div></div></section>
+<section id="settings" class="view"><h1>⚙️ Settings</h1><div class="panel">
+<div class="setting-row"><div><b>Appearance</b><div class="muted">Switch light and dark mode</div></div><button class="action" onclick="toggleTheme()">Toggle theme</button></div>
+<div class="setting-row"><div><b>About</b><div class="muted">AMAAR MATH HUB</div></div><span>v1.1</span></div>
+<div class="setting-row"><div><b>Website source</b><div class="muted">View project on GitHub</div></div><a href="https://github.com/amaar2212/Maths" target="_blank">Open ↗</a></div>
+<div class="setting-row"><div><b>Home page</b><div class="muted">Return to dashboard</div></div><button class="action" onclick="openTab('home')">Go Home</button></div>
+</div></section>
+</main>
+<nav class="bottom-nav">
+<button class="nav-btn active" data-tab="home" onclick="openTab('home')"><span>⌂</span>Home</button>
+<button class="nav-btn" data-tab="topics" onclick="openTab('topics')"><span>▦</span>Topics</button>
+<button class="nav-btn" data-tab="calculator" onclick="openTab('calculator')"><span>＋</span>Calculator</button>
+<button class="nav-btn" data-tab="settings" onclick="openTab('settings')"><span>⚙</span>Settings</button>
+</nav>
 <script>
-
-/* LOADER */
-
-setTimeout(()=>{
-document.getElementById("loader").style.display="none";
-document.getElementById("main").style.display="block";
-},3000);
-
-/* CALCULATOR */
-
-function press(v){
-document.getElementById("screen").value+=v;
-}
-
-function clearScreen(){
-document.getElementById("screen").value="";
-}
-
-function calculate(){
-
-let exp=document.getElementById("screen").value;
-
-exp=exp
-.replace(/sin/g,"Math.sin")
-.replace(/cos/g,"Math.cos")
-.replace(/tan/g,"Math.tan")
-.replace(/log/g,"Math.log10")
-.replace(/ln/g,"Math.log")
-.replace(/sqrt/g,"Math.sqrt")
-.replace(/pi/g,"Math.PI")
-.replace(/\^/g,"**");
-
-try{
-document.getElementById("screen").value=eval(exp);
-}
-catch{
-document.getElementById("screen").value="Error";
-}
-
-}
-
-/* AI SOLVER */
-
-function solveMath(){
-
-let q=document.getElementById("mathInput").value;
-
-let ans="";
-
-if(q.includes("+")){
-try{
-ans="Answer = " + eval(q);
-}catch{
-ans="Invalid";
-}
-}
-else if(q.includes("sin")){
-ans="sinθ = opposite/hypotenuse";
-}
-else{
-ans="AI Solver Working ✅";
-}
-
-document.getElementById("mathAnswer").innerHTML=ans;
-
-}
-
-/* AI CHAT */
-
-function chatAI(){
-
-let msg=document.getElementById("chatInput").value;
-
-document.getElementById("chatAnswer").innerHTML=
-"AI Reply: " + msg + " 🚀";
-
-}
-
-/* SEARCH */
-
-function smartSearch(){
-
-let s=document.getElementById("searchInput").value;
-
-document.getElementById("searchAnswer").innerHTML=
-"Showing results for: " + s;
-
-}
-
-</script>
-
-</body>
-  </html>
+function openTab(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(name).classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));window.scrollTo(0,0)}
+function toggleTheme(){document.body.classList.toggle('light')}
+function pressCalc(v){const s=document.getElementById('screen');if(s.value==='0'||s.value==='Error')s.value=v;else s.value+=v}
+function clearCalc(){document.getElementById('screen').value='0'}
+function delCalc(){const s=document.getElementById('screen');s.value=s.value.length>1?s.value.slice(0,-1):'0'}
+function calculateCalc(){const s=document.getElementById('screen');try{if(!/^[0-9+*/%.() -]+$/.test(s.value))throw Error();const result=Function('"use strict";return ('+s.value+')')();if(!Number.isFinite(result))throw Error();s.value=String(result)}catch(e){s.value='Error'}}
+</script></body></html>
