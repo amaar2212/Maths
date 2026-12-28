@@ -77,9 +77,12 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
 <div class="level-card compact-level"><div class="level-top"><div><span class="level-tag">LEVEL 1</span><h2>Beginner</h2><p>Keep learning to level up!</p></div><div class="xp-badge">⭐ 0 XP</div></div><div class="progress-head"><span>Daily learning goal</span><b>0 / 30 min</b></div><div class="progress-track"><span style="width:0%"></span></div></div>
 <div class="dash-section-head compact-heading"><h2>🚀 Learn & Practice</h2></div>
 <div class="home-feature-grid">
-<button class="quick-card" onclick="location.href='daily-challenge.html'"><span class="quick-icon orange">🔥</span><b>Daily Challenge</b><small>5 questions daily</small></button>
-<button class="quick-card" onclick="location.href='solver.html'"><span class="quick-icon gold">🧠</span><b>AI Step Solver</b><small>Solve a question</small></button>
-<button class="quick-card" onclick="location.href='weekly-competition.html'"><span class="quick-icon orange">🏆</span><b>Weekly Competition</b><small>Compete & rank</small></button>
+<button class="quick-card" onclick="openFeature('daily-challenge.html','Daily Maths Challenge')"><span class="quick-icon orange">🔥</span><b>Daily Challenge</b><small>5 questions daily</small></button>
+<button class="quick-card" onclick="openFeature('solver.html','AI Step Solver')"><span class="quick-icon gold">🧠</span><b>AI Step Solver</b><small>Solve a question</small></button>
+<button class="quick-card" onclick="openFeature('weekly-competition.html','Weekly Competition')"><span class="quick-icon orange">🏆</span><b>Weekly Competition</b><small>Compete & rank</small></button>
+<button class="quick-card" onclick="openFeature('flashcards.html','Formula Flashcards')"><span class="quick-icon gold">🃏</span><b>Formula Flashcards</b><small>Learn formulas</small></button>
+<button class="quick-card" onclick="openFeature('mock-test.html','Mock Test & PYQ')"><span class="quick-icon orange">📝</span><b>Mock Test & PYQ</b><small>Timed practice</small></button>
+<button class="quick-card" onclick="openFeature('progress-report.html','Progress Report')"><span class="quick-icon gold">📈</span><b>Progress Report</b><small>Track progress</small></button>
 
 </div>
 <button class="continue-card compact-continue" onclick="openTab('topics')"><span class="play">📚</span><span><b>Explore Maths Topics</b><small>Algebra, Geometry, Trigonometry & more</small></span><strong>›</strong></button>
@@ -87,26 +90,26 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
 <section id="topics" class="view">
 <h1>📚 All Topics</h1><p class="muted">Choose a topic to start learning.</p>
 <div class="grid">
-<button class="tile" onclick="location.href='trigonometry.html'"><span class="emoji">📘</span><b>Trigonometry</b><p>Open formula library →</p></button>
-<button class="tile" onclick="location.href='algebra.html'"><span class="emoji">📗</span><b>Algebra</b><p>Open formula library →</p></button>
-<button class="tile" onclick="location.href='geometry.html'"><span class="emoji">📐</span><b>Geometry</b><p>Open formula library →</p></button>
-<button class="tile" onclick="location.href='mensuration.html'"><span class="emoji">📦</span><b>Mensuration</b><p>Open formula library →</p></button>
+<button class="tile" onclick="openFeature('trigonometry.html','Trigonometry')"><span class="emoji">📘</span><b>Trigonometry</b><p>Open formula library →</p></button>
+<button class="tile" onclick="openFeature('algebra.html','Algebra')"><span class="emoji">📗</span><b>Algebra</b><p>Open formula library →</p></button>
+<button class="tile" onclick="openFeature('geometry.html','Geometry')"><span class="emoji">📐</span><b>Geometry</b><p>Open formula library →</p></button>
+<button class="tile" onclick="openFeature('mensuration.html','Mensuration')"><span class="emoji">📦</span><b>Mensuration</b><p>Open formula library →</p></button>
 <div class="tile"><span class="emoji">📊</span><b>Statistics</b><p>Coming soon</p></div>
-<button class="tile" onclick="location.href='calculus.html'"><span class="emoji">∫</span><b>Calculus</b><p>Open formula library →</p></button>
+<button class="tile" onclick="openFeature('calculus.html','Calculus')"><span class="emoji">∫</span><b>Calculus</b><p>Open formula library →</p></button>
 </div></section>
 <section id="practice" class="view">
 <h1>✍️ Practice Zone</h1><p class="muted">Choose how you want to practise today.</p>
 <div class="grid">
-<button class="tile" onclick="location.href='daily-challenge.html'"><span class="emoji">🔥</span><b>Daily Maths Challenge</b><p>5 questions every day →</p></button>
-<button class="tile" onclick="location.href='mock-test.html'"><span class="emoji">📝</span><b>Mock Test & PYQ</b><p>Timed tests for classes 9–12, JEE & B.Tech →</p></button>
-<button class="tile" onclick="location.href='flashcards.html'"><span class="emoji">🃏</span><b>Formula Flashcards</b><p>Remember formulas with cards →</p></button>
-<button class="tile" onclick="location.href='solver.html'"><span class="emoji">🧠</span><b>AI Step Solver</b><p>Understand solutions step by step →</p></button>
+<button class="tile" onclick="openFeature('daily-challenge.html','Daily Maths Challenge')"><span class="emoji">🔥</span><b>Daily Maths Challenge</b><p>5 questions every day →</p></button>
+<button class="tile" onclick="openFeature('mock-test.html','Mock Test & PYQ')"><span class="emoji">📝</span><b>Mock Test & PYQ</b><p>Timed tests for classes 9–12, JEE & B.Tech →</p></button>
+<button class="tile" onclick="openFeature('flashcards.html','Formula Flashcards')"><span class="emoji">🃏</span><b>Formula Flashcards</b><p>Remember formulas with cards →</p></button>
+<button class="tile" onclick="openFeature('solver.html','AI Step Solver')"><span class="emoji">🧠</span><b>AI Step Solver</b><p>Understand solutions step by step →</p></button>
 </div></section>
 <section id="progress" class="view"><h1>📈 Your Progress</h1><p class="muted">Check your learning and competition progress.</p>
 <div class="grid">
-<button class="tile" onclick="location.href='progress-report.html'"><span class="emoji">📊</span><b>Progress Report</b><p>Questions, accuracy and improvement →</p></button>
-<button class="tile" onclick="location.href='weekly-competition.html'"><span class="emoji">🏆</span><b>Weekly Competition</b><p>Ranking and winners →</p></button>
-<button class="tile" onclick="location.href='planner.html'"><span class="emoji">🗓️</span><b>Study Planner</b><p>Open your planner →</p></button>
+<button class="tile" onclick="openFeature('progress-report.html','Progress Report')"><span class="emoji">📊</span><b>Progress Report</b><p>Questions, accuracy and improvement →</p></button>
+<button class="tile" onclick="openFeature('weekly-competition.html','Weekly Competition')"><span class="emoji">🏆</span><b>Weekly Competition</b><p>Ranking and winners →</p></button>
+<button class="tile" onclick="openFeature('planner.html','Study Planner')"><span class="emoji">🗓️</span><b>Study Planner</b><p>Open your planner →</p></button>
 </div></section>
 <section id="calculator" class="view"><h1>🧮 Calculator</h1><p class="muted">Basic calculator</p><div class="panel"><input id="screen" class="calc-screen" value="0" readonly><div class="calc-grid">
 <button onclick="clearCalc()">AC</button><button onclick="delCalc()">DEL</button><button onclick="pressCalc('%')">%</button><button onclick="pressCalc('/')">÷</button>
@@ -127,9 +130,9 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
 <nav class="bottom-nav">
 <button class="nav-btn active" onclick="openTab('home')"><span>⌂</span>Home</button>
 <button class="nav-btn" onclick="openTab('topics')"><span>◫</span>Topics</button>
-<button class="nav-btn" onclick="setNav(this);openTab('practice')"><span>▶</span>Practice</button>
-<button class="nav-btn" onclick="setNav(this);openTab('progress')"><span>▥</span>Progress</button>
-<button class="nav-btn" onclick="setNav(this);openTab('settings')"><span>●</span>Profile</button>
+<button class="nav-btn" onclick="openTab('practice')"><span>▶</span>Practice</button>
+<button class="nav-btn" onclick="openTab('progress')"><span>▥</span>Progress</button>
+<button class="nav-btn" onclick="openTab('settings')"><span>●</span>Profile</button>
 </nav>
 <script>
 let activeTab='home';
