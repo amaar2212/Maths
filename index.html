@@ -25,7 +25,7 @@ button,input,select{font:inherit}button{cursor:pointer}
 .nav-btn{border:0;background:transparent;color:var(--muted);padding:5px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .nav-btn span{font-size:20px}.nav-btn.active{color:var(--accent);font-weight:bold}
 .calc-screen{width:100%;padding:17px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:26px;text-align:right;margin-bottom:12px}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.calc-grid button{padding:17px 5px;border:0;border-radius:12px;background:var(--panel2);color:var(--text);font-size:18px}.calc-grid button.equal{background:#0369a1;color:white}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.calc-grid button{padding:17px 5px;border:0;border-radius:12px;background:var(--panel2);color:var(--text);font-size:18px}.calc-grid button.equal{background:#0369a1;color:white}.scientific-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.scientific-grid button{min-width:0;padding:13px 3px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:14px;font-weight:600}.scientific-grid button:nth-child(-n+16){color:#7dd3fc}.scientific-grid .equal{background:#0369a1;color:white;border-color:#0369a1}
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 a{color:var(--accent)}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome h1{font-size:34px}.bottom-nav{left:50%;transform:translateX(-50%);width:min(100%,1000px);margin:0;border-radius:0}}
@@ -115,14 +115,24 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
 <button class="tile" onclick="openFeature('weekly-competition.html','Weekly Competition')"><span class="emoji">🏆</span><b>Weekly Competition</b><p>Ranking and winners →</p></button>
 <button class="tile" onclick="openFeature('planner.html','Study Planner')"><span class="emoji">🗓️</span><b>Study Planner</b><p>Open your planner →</p></button>
 </div></section>
-<section id="calculator" class="view"><h1>🧮 Calculator</h1><p class="muted">Basic calculator</p><div class="panel"><input id="screen" class="calc-screen" value="0" readonly><div class="calc-grid">
-<button onclick="clearCalc()">AC</button><button onclick="delCalc()">DEL</button><button onclick="pressCalc('%')">%</button><button onclick="pressCalc('/')">÷</button>
-<button onclick="pressCalc('7')">7</button><button onclick="pressCalc('8')">8</button><button onclick="pressCalc('9')">9</button><button onclick="pressCalc('*')">×</button>
-<button onclick="pressCalc('4')">4</button><button onclick="pressCalc('5')">5</button><button onclick="pressCalc('6')">6</button><button onclick="pressCalc('-')">−</button>
-<button onclick="pressCalc('1')">1</button><button onclick="pressCalc('2')">2</button><button onclick="pressCalc('3')">3</button><button onclick="pressCalc('+')">+</button>
-<button onclick="pressCalc('0')">0</button><button onclick="pressCalc('.')">.</button><button onclick="pressCalc('(')">(</button><button onclick="pressCalc(')')">)</button>
-<button class="equal" style="grid-column:span 4" onclick="calculateCalc()">=</button>
-</div></div></section>
+<section id="calculator" class="view">
+<h1>🔬 Scientific Calculator</h1><p class="muted">Advanced calculations for school, JEE & B.Tech.</p>
+<div class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px"><b id="angleMode">DEG MODE</b><button class="action" style="padding:8px 12px" onclick="toggleAngle()">DEG / RAD</button></div>
+<input id="screen" class="calc-screen" value="0" aria-label="Calculator display" onkeydown="if(event.key==='Enter'){event.preventDefault();calculateCalc()}">
+<div id="calcHistory" class="muted" style="font-size:12px;min-height:18px;text-align:right;margin:0 2px 10px"></div>
+<div class="scientific-grid">
+<button onclick="calcFn('sin(')">sin</button><button onclick="calcFn('cos(')">cos</button><button onclick="calcFn('tan(')">tan</button><button onclick="calcFn('sqrt(')">√</button>
+<button onclick="calcFn('log(')">log</button><button onclick="calcFn('ln(')">ln</button><button onclick="calcFn('^2')">x²</button><button onclick="calcFn('^')">xʸ</button>
+<button onclick="calcFn('asin(')">sin⁻¹</button><button onclick="calcFn('acos(')">cos⁻¹</button><button onclick="calcFn('atan(')">tan⁻¹</button><button onclick="calcFn('!')">x!</button>
+<button onclick="calcFn('π')">π</button><button onclick="calcFn('e')">e</button><button onclick="calcFn('abs(')">|x|</button><button onclick="calcFn('(')">(</button>
+<button onclick="calcFn(')')">)</button><button onclick="calcFn('%')">%</button><button onclick="calcFn('/')">÷</button><button onclick="calcFn('*')">×</button>
+<button onclick="calcFn('7')">7</button><button onclick="calcFn('8')">8</button><button onclick="calcFn('9')">9</button><button onclick="calcFn('-')">−</button>
+<button onclick="calcFn('4')">4</button><button onclick="calcFn('5')">5</button><button onclick="calcFn('6')">6</button><button onclick="calcFn('+')">+</button>
+<button onclick="calcFn('1')">1</button><button onclick="calcFn('2')">2</button><button onclick="calcFn('3')">3</button><button onclick="delCalc()">DEL</button>
+<button onclick="calcFn('0')">0</button><button onclick="calcFn('.')">.</button><button onclick="clearCalc()">AC</button><button class="equal" onclick="calculateCalc()">=</button>
+</div><p class="note" style="font-size:11px;color:var(--muted);margin:12px 0 0">Use parentheses for grouped expressions. Trigonometry uses the selected DEG/RAD mode.</p>
+</div></section>
 <section id="settings" class="view"><h1>⚙️ Settings</h1><div class="panel">
 <div class="setting-row"><div><b>Appearance</b><div class="muted">Switch light and dark mode</div></div><button class="action" onclick="toggleTheme()">Toggle theme</button></div>
 <div class="setting-row"><div><b>About</b><div class="muted">AMAAR MATH HUB</div></div><span>v1.1</span></div>
@@ -136,19 +146,36 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
 <button class="nav-btn" onclick="openTab('topics')"><span>◫</span>Topics</button>
 <button class="nav-btn" onclick="openTab('practice')"><span>▶</span>Practice</button>
 <button class="nav-btn" onclick="openTab('progress')"><span>▥</span>Progress</button>
+<button class="nav-btn" onclick="openTab('calculator')"><span>🧮</span>Calc</button>
 <button class="nav-btn" onclick="openTab('settings')"><span>●</span>Profile</button>
 </nav>
 <script>
 let activeTab='home';
-function updateActiveNav(name){const order=['home','topics','practice','progress','settings'];document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',order[i]===name))}
+function updateActiveNav(name){const order=['home','topics','practice','progress','calculator','settings'];document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',order[i]===name))}
 function openTab(name){const target=document.getElementById(name);if(!target)return;activeTab=name;document.querySelectorAll('main > .view').forEach(v=>v.classList.remove('active'));target.classList.add('active');updateActiveNav(name);document.querySelector('main').scrollTop=0}
 function openFeature(path,title){document.getElementById('featureTitle').textContent=title;const frame=document.getElementById('featureFrame');document.querySelectorAll('main > .view').forEach(v=>v.classList.remove('active'));document.getElementById('featureView').classList.add('active');frame.onload=prepareFeatureFrame;frame.src=path}
 function closeFeature(){openTab(activeTab)}
 function prepareFeatureFrame(){const frame=document.getElementById('featureFrame');try{const doc=frame.contentDocument;if(!doc)return;let style=doc.getElementById('app-embedded-style');if(!style){style=doc.createElement('style');style.id='app-embedded-style';style.textContent='html,body{min-height:100%;height:auto}body>header{display:none!important}main{max-width:100%!important;width:100%!important;margin:0!important;padding:14px 12px 28px!important}';doc.head.appendChild(style)}doc.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(href==='index.html'||href.endsWith('/index.html')){e.preventDefault();e.stopPropagation();closeFeature()}},true)}catch(e){console.warn('Feature frame setup:',e)}}
 
 function toggleTheme(){document.body.classList.toggle('light')}
-function pressCalc(v){const s=document.getElementById('screen');if(s.value==='0'||s.value==='Error')s.value=v;else s.value+=v}
-function clearCalc(){document.getElementById('screen').value='0'}
-function delCalc(){const s=document.getElementById('screen');s.value=s.value.length>1?s.value.slice(0,-1):'0'}
-function calculateCalc(){const s=document.getElementById('screen');try{if(!/^[0-9+*/%.() -]+$/.test(s.value))throw Error();const result=Function('"use strict";return ('+s.value+')')();if(!Number.isFinite(result))throw Error();s.value=String(result)}catch(e){s.value='Error'}}
+let angleInDegrees=true;
+function calcFn(v){const s=document.getElementById('screen');if(s.value==='0'||s.value==='Error')s.value=v;else s.value+=v;s.focus()}
+function clearCalc(){document.getElementById('screen').value='0';document.getElementById('calcHistory').textContent=''}
+function delCalc(){const s=document.getElementById('screen');s.value=s.value.length>1?s.value.slice(0,-1):'0';s.focus()}
+function toggleAngle(){angleInDegrees=!angleInDegrees;document.getElementById('angleMode').textContent=angleInDegrees?'DEG MODE':'RAD MODE'}
+function calculateCalc(){
+ const s=document.getElementById('screen'),raw=s.value;
+ try{
+  let x=raw.replace(/×/g,'*').replace(/÷/g,'/').replace(/π/g,'PI').replace(/\be\b/g,'E').replace(/\^/g,'**');
+  x=x.replace(/(\d+(?:\.\d+)?)%/g,'($1/100)');
+  x=x.replace(/(\d+(?:\.\d+)?|\([^()]*\))!/g,'fact($1)');
+  if(!/^[0-9+*/().,\sA-Za-z_*-]+$/.test(x)||/(?:window|document|global|constructor|prototype|this|Function|eval)/i.test(x))throw Error('Invalid expression');
+  const toRad=v=>angleInDegrees?v*Math.PI/180:v,fromRad=v=>angleInDegrees?v*180/Math.PI:v;
+  const scope={PI:Math.PI,E:Math.E,sin:v=>Math.sin(toRad(v)),cos:v=>Math.cos(toRad(v)),tan:v=>Math.tan(toRad(v)),asin:v=>fromRad(Math.asin(v)),acos:v=>fromRad(Math.acos(v)),atan:v=>fromRad(Math.atan(v)),sqrt:Math.sqrt,log:Math.log10,ln:Math.log,abs:Math.abs,fact:n=>{if(!Number.isInteger(n)||n<0||n>170)throw Error('Factorial needs an integer from 0 to 170');let z=1;for(let i=2;i<=n;i++)z*=i;return z}};
+  const result=(new Function(...Object.keys(scope),'return ('+x+')'))(...Object.values(scope));
+  if(typeof result!=='number'||!Number.isFinite(result))throw Error('Math error');
+  document.getElementById('calcHistory').textContent=raw+' =';
+  s.value=String(Number(result.toPrecision(12)));
+ }catch(e){s.value='Error';document.getElementById('calcHistory').textContent=e.message||'Check expression'}
+}
 </script></body></html>
