@@ -9,11 +9,11 @@
 body.light{--bg:#f1f5f9;--panel:#fff;--panel2:#e8eef6;--text:#142033;--muted:#64748b;--accent:#0369a1;--line:#d6dfeb}
 header{height:64px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .brand{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:.3px}.brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1.5px;margin-top:3px}
-main{width:100%;max-width:1000px;margin:auto;padding:18px 16px 90px}.view{display:block}.view.active{display:block}
+main{width:100%;max-width:1000px;margin:auto;padding:18px 16px 90px}.view{display:none}.view.active{display:block}
 .welcome{padding:24px;border-radius:22px;background:linear-gradient(135deg,#075985,#4338ca);margin:4px 0 20px}
 .welcome h1{font-size:27px;margin:0 0 8px}.welcome p{margin:0;color:#e0f2fe}
 .section-title{font-size:19px;margin:22px 0 12px}.muted{color:var(--muted)}
-.grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:0;padding:17px;min-height:112px;text-align:left;color:var(--text);cursor:pointer;margin:0}
 .tile .emoji{font-size:25px;display:block;margin-bottom:12px}.tile b{font-size:15px}.tile p{font-size:12px;color:var(--muted);margin:7px 0 0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0}
@@ -21,14 +21,14 @@ main{width:100%;max-width:1000px;margin:auto;padding:18px 16px 90px}.view{displa
 button,input,select{font:inherit}button{cursor:pointer}
 .action{background:#0369a1;color:white;border:0;padding:12px 15px;border-radius:11px}
 .search{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);margin:10px 0}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr;padding:8px 5px calc(8px + env(safe-area-inset-bottom));margin:0;width:100%}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));margin:0;width:100%}
 .nav-btn{border:0;background:transparent;color:var(--muted);padding:5px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .nav-btn span{font-size:20px}.nav-btn.active{color:var(--accent);font-weight:bold}
 .calc-screen{width:100%;padding:17px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:26px;text-align:right;margin-bottom:12px}
 .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.calc-grid button{padding:17px 5px;border:0;border-radius:12px;background:var(--panel2);color:var(--text);font-size:18px}.calc-grid button.equal{background:#0369a1;color:white}
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 a{color:var(--accent)}
-@media(min-width:700px){.grid{grid-template-columns:minmax(0,1fr)!important}.welcome h1{font-size:34px}.bottom-nav{left:50%;transform:translateX(-50%);width:min(100%,1000px);margin:0;border-radius:0}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.welcome h1{font-size:34px}.bottom-nav{left:50%;transform:translateX(-50%);width:min(100%,1000px);margin:0;border-radius:0}}
 
 .dash-greeting{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 18px}.eyebrow{font-size:10px;letter-spacing:2px;color:#8fa5c4;font-weight:700}.dash-greeting h1{font-size:23px;margin:8px 0}.dash-greeting p{margin:0;color:var(--muted);font-size:13px}.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#283b5b;color:#75bdff;font-weight:800;font-size:22px;border:1px solid #405578}
 .level-card{background:linear-gradient(135deg,#1b2340,#202642);border:1px solid #343b5b;border-radius:19px;padding:18px;margin-bottom:14px}.level-top{display:flex;justify-content:space-between;align-items:center}.level-tag{font-size:10px;letter-spacing:1px;color:#9ebaff;font-weight:800}.level-top h2{margin:6px 0;font-size:22px}.level-top p{margin:0;color:#aab4ca;font-size:12px}.xp-badge{background:#34334a;color:#ffd45a;border-radius:20px;padding:9px 12px;font-size:12px;font-weight:700}.progress-head{display:flex;justify-content:space-between;font-size:11px;color:#b6c0d3;margin:20px 0 8px}.progress-track,.mini-track{height:7px;background:#30334e;border-radius:20px;display:block;overflow:hidden}.progress-track span{display:block;height:100%;background:#4c9cff;border-radius:20px}.streak-line{font-size:12px;color:#ffb34d;margin-top:15px}.streak-line span{float:right;color:#aab4ca}.continue-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:linear-gradient(100deg,#368ff0,#438fe0);border:0;border-radius:16px;padding:16px;color:white;margin:0 0 14px;box-shadow:0 7px 22px #2378d344}.continue-card .play{font-size:19px}.continue-card span:nth-child(2){flex:1}.continue-card b,.continue-card small{display:block}.continue-card b{font-size:17px}.continue-card small{font-size:11px;opacity:.85;margin-top:4px}.continue-card strong{font-size:25px}.quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;color:var(--text)}.quick-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0 auto 9px;font-size:20px}.orange{background:#49372b;color:#ff9c28}.gold{background:#4a4028;color:#ffd04c}.quick-card b,.quick-card small{display:block}.quick-card small{font-size:11px;color:var(--muted);margin-top:5px}.dash-section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}.dash-section-head h2{font-size:18px;margin:0}.dash-section-head button{background:none;color:#61aaff;padding:5px;font-size:12px}.practice-list{display:grid;gap:10px}.practice-item{display:flex;align-items:center;gap:13px;width:100%;background:#191f37;border:1px solid #2c3450;border-radius:15px;padding:14px;text-align:left;color:#f3f5ff}.topic-dot{width:4px;height:50px;border-radius:5px;flex:none}.topic-dot.blue{background:#459bff}.topic-dot.purple{background:#a66aff}.topic-dot.pink{background:#ff6a9d}.practice-item>span{flex:1}.practice-item b,.practice-item small{display:block}.practice-item small{color:#9faac2;font-size:11px;margin:5px 0 8px}.practice-item em{font-size:12px;color:#62aaff;font-style:normal}.mini-track{height:5px}.mini-track i{display:block;width:0;height:100%;background:#579fff}.grid{gap:10px!important}.tile{border-radius:14px!important;border:1px solid var(--line)!important}.bottom-nav{grid-template-columns:repeat(5,1fr)!important;background:#171b31!important;border-top:1px solid #30364f!important}.nav-btn{color:#858ba2!important}.nav-btn.active{color:#4c9cff!important}
@@ -59,9 +59,7 @@ a{color:var(--accent)}
 <button class="quick-card" onclick="location.href='daily-challenge.html'"><span class="quick-icon orange">🔥</span><b>Daily Challenge</b><small>5 questions daily</small></button>
 <button class="quick-card" onclick="location.href='solver.html'"><span class="quick-icon gold">🧠</span><b>AI Step Solver</b><small>Solve a question</small></button>
 <button class="quick-card" onclick="location.href='weekly-competition.html'"><span class="quick-icon orange">🏆</span><b>Weekly Competition</b><small>Compete & rank</small></button>
-<button class="quick-card" onclick="location.href='flashcards.html'"><span class="quick-icon gold">🃏</span><b>Formula Flashcards</b><small>Learn formulas</small></button>
-<button class="quick-card" onclick="location.href='mock-test.html'"><span class="quick-icon orange">📝</span><b>Mock Test & PYQ</b><small>Timed practice</small></button>
-<button class="quick-card" onclick="location.href='progress-report.html'"><span class="quick-icon gold">📈</span><b>Progress Report</b><small>Track progress</small></button>
+
 </div>
 <button class="continue-card compact-continue" onclick="openTab('topics')"><span class="play">📚</span><span><b>Explore Maths Topics</b><small>Algebra, Geometry, Trigonometry & more</small></span><strong>›</strong></button>
 </section>
@@ -74,6 +72,20 @@ a{color:var(--accent)}
 <button class="tile" onclick="location.href='mensuration.html'"><span class="emoji">📦</span><b>Mensuration</b><p>Open formula library →</p></button>
 <div class="tile"><span class="emoji">📊</span><b>Statistics</b><p>Coming soon</p></div>
 <button class="tile" onclick="location.href='calculus.html'"><span class="emoji">∫</span><b>Calculus</b><p>Open formula library →</p></button>
+</div></section>
+<section id="practice" class="view">
+<h1>✍️ Practice Zone</h1><p class="muted">Choose how you want to practise today.</p>
+<div class="grid">
+<button class="tile" onclick="location.href='daily-challenge.html'"><span class="emoji">🔥</span><b>Daily Maths Challenge</b><p>5 questions every day →</p></button>
+<button class="tile" onclick="location.href='mock-test.html'"><span class="emoji">📝</span><b>Mock Test & PYQ</b><p>Timed tests for classes 9–12, JEE & B.Tech →</p></button>
+<button class="tile" onclick="location.href='flashcards.html'"><span class="emoji">🃏</span><b>Formula Flashcards</b><p>Remember formulas with cards →</p></button>
+<button class="tile" onclick="location.href='solver.html'"><span class="emoji">🧠</span><b>AI Step Solver</b><p>Understand solutions step by step →</p></button>
+</div></section>
+<section id="progress" class="view"><h1>📈 Your Progress</h1><p class="muted">Check your learning and competition progress.</p>
+<div class="grid">
+<button class="tile" onclick="location.href='progress-report.html'"><span class="emoji">📊</span><b>Progress Report</b><p>Questions, accuracy and improvement →</p></button>
+<button class="tile" onclick="location.href='weekly-competition.html'"><span class="emoji">🏆</span><b>Weekly Competition</b><p>Ranking and winners →</p></button>
+<button class="tile" onclick="location.href='planner.html'"><span class="emoji">🗓️</span><b>Study Planner</b><p>Open your planner →</p></button>
 </div></section>
 <section id="calculator" class="view"><h1>🧮 Calculator</h1><p class="muted">Basic calculator</p><div class="panel"><input id="screen" class="calc-screen" value="0" readonly><div class="calc-grid">
 <button onclick="clearCalc()">AC</button><button onclick="delCalc()">DEL</button><button onclick="pressCalc('%')">%</button><button onclick="pressCalc('/')">÷</button>
@@ -93,13 +105,13 @@ a{color:var(--accent)}
 <nav class="bottom-nav">
 <button class="nav-btn active" onclick="setNav(this);window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Home</button>
 <button class="nav-btn" onclick="setNav(this);openTab('topics')"><span>◫</span>Topics</button>
-<button class="nav-btn" onclick="setNav(this);location.href='exam.html'"><span>▶</span>Practice</button>
-<button class="nav-btn" onclick="setNav(this);location.href='planner.html'"><span>▥</span>Progress</button>
+<button class="nav-btn" onclick="setNav(this);openTab('practice')"><span>▶</span>Practice</button>
+<button class="nav-btn" onclick="setNav(this);openTab('progress')"><span>▥</span>Progress</button>
 <button class="nav-btn" onclick="setNav(this);openTab('settings')"><span>●</span>Profile</button>
 </nav>
 <script>
 function setNav(el){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
-function openTab(name){document.getElementById(name)?.scrollIntoView({behavior:'smooth',block:'start'})}
+function openTab(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(name)?.classList.add('active');window.scrollTo({top:0,behavior:'instant'});document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));const order=['home','topics','practice','progress','settings'];const i=order.indexOf(name);if(i>=0)document.querySelectorAll('.nav-btn')[i].classList.add('active')}
 function toggleTheme(){document.body.classList.toggle('light')}
 function pressCalc(v){const s=document.getElementById('screen');if(s.value==='0'||s.value==='Error')s.value=v;else s.value+=v}
 function clearCalc(){document.getElementById('screen').value='0'}
