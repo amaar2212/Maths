@@ -96,7 +96,8 @@ a{color:var(--accent)}
 <button class="nav-btn" onclick="setNav(this);openTab('settings')"><span>●</span>Profile</button>
 </nav>
 <script>
-function setNav(el){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}\nfunction openTab(name){document.getElementById(name)?.scrollIntoView({behavior:'smooth',block:'start'})}
+function setNav(el){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+function openTab(name){document.getElementById(name)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function toggleTheme(){document.body.classList.toggle('light')}
 function pressCalc(v){const s=document.getElementById('screen');if(s.value==='0'||s.value==='Error')s.value=v;else s.value+=v}
 function clearCalc(){document.getElementById('screen').value='0'}
