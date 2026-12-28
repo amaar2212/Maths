@@ -47,6 +47,27 @@ a{color:var(--accent)}
 .compact-continue{padding:11px 13px;margin-top:11px;margin-bottom:0}
 #home{padding-bottom:8px}
 @media(max-height:720px){.dash-greeting{padding:4px 2px 9px}.dash-greeting h1{font-size:19px}.compact-level{padding:10px}.home-feature-grid .quick-card{min-height:88px}.compact-continue{padding:8px 11px}}
+
+/* App-shell layout: fixed app bars, one independently scrollable content area */
+html,body{width:100%;height:100%;min-height:0;overflow:hidden}
+body{height:100dvh;min-height:100dvh;display:flex;flex-direction:column}
+body>header{position:relative;top:auto;flex:0 0 64px;width:100%;z-index:30}
+body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-bottom));min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px 14px 22px;width:100%;max-width:1000px}
+.view{display:none!important;min-height:100%}
+.view.active{display:block!important}
+#featureView.active{display:flex!important;flex-direction:column;height:100%;min-height:0;overflow:hidden;padding:0}
+.feature-toolbar{height:48px;min-height:48px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 4px}
+.back-btn{width:38px;height:38px;border:0;border-radius:11px;background:var(--panel);color:var(--accent);font-size:29px;line-height:1}
+#featureFrame{display:block;flex:1 1 auto;width:100%;height:calc(100% - 48px);min-height:0;border:0;background:var(--bg)}
+.bottom-nav{position:relative;left:auto;right:auto;bottom:auto;transform:none;flex:0 0 auto;width:100%;max-width:1000px;margin:0 auto;padding:7px 6px calc(7px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 -8px 24px #0003}
+.nav-btn{min-height:48px;font-size:11px}
+.nav-btn span{font-size:21px}
+@media(min-width:700px){
+ body>main{width:min(100%,1000px);padding:22px 24px 28px}
+ body>header{padding-left:max(20px,calc((100% - 960px)/2));padding-right:max(20px,calc((100% - 960px)/2))}
+ .bottom-nav{border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:18px 18px 0 0}
+}
+@media(max-width:380px){.brand{font-size:17px}.brand small{font-size:9px}.nav-btn{font-size:10px}.home-feature-grid{gap:8px}.home-feature-grid .quick-card{min-height:88px}}
 </style></head>
 <body>
 <header><div class="brand">AMAAR MATH HUB<small>LEARN • PRACTISE • MASTER</small></div><div style="font-size:21px">📐</div></header>
@@ -101,16 +122,23 @@ a{color:var(--accent)}
 <div class="setting-row"><div><b>Website source</b><div class="muted">View project on GitHub</div></div><a href="https://github.com/amaar2212/Maths" target="_blank">Open ↗</a></div>
 <div class="setting-row"><div><b>Home page</b><div class="muted">Return to dashboard</div></div><button class="action" onclick="openTab('home')">Go Home</button></div>
 </div></section>
+<section id="featureView" class="view"><div class="feature-toolbar"><button class="back-btn" onclick="closeFeature()">‹</button><b id="featureTitle">Feature</b></div><iframe id="featureFrame" title="AMAAR MATH HUB feature" src="about:blank"></iframe></section>
 </main>
 <nav class="bottom-nav">
 <button class="nav-btn active" onclick="openTab('home')"><span>⌂</span>Home</button>
-<button class="nav-btn" onclick="setNav(this);openTab('topics')"><span>◫</span>Topics</button>
+<button class="nav-btn" onclick="openTab('topics')"><span>◫</span>Topics</button>
 <button class="nav-btn" onclick="setNav(this);openTab('practice')"><span>▶</span>Practice</button>
 <button class="nav-btn" onclick="setNav(this);openTab('progress')"><span>▥</span>Progress</button>
 <button class="nav-btn" onclick="setNav(this);openTab('settings')"><span>●</span>Profile</button>
 </nav>
 <script>
-function openTab(name){const target=document.getElementById(name);if(!target)return;document.querySelectorAll('main > .view').forEach(v=>{v.classList.remove('active');v.style.display='none'});target.classList.add('active');target.style.display='block';document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));const order=['home','topics','practice','progress','settings'];const i=order.indexOf(name);if(i>=0)document.querySelectorAll('.nav-btn')[i].classList.add('active');window.scrollTo(0,0)}
+let activeTab='home';
+function updateActiveNav(name){const order=['home','topics','practice','progress','settings'];document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',order[i]===name))}
+function openTab(name){const target=document.getElementById(name);if(!target)return;activeTab=name;document.querySelectorAll('main > .view').forEach(v=>v.classList.remove('active'));target.classList.add('active');updateActiveNav(name);document.querySelector('main').scrollTop=0}
+function openFeature(path,title){document.getElementById('featureTitle').textContent=title;const frame=document.getElementById('featureFrame');document.querySelectorAll('main > .view').forEach(v=>v.classList.remove('active'));document.getElementById('featureView').classList.add('active');frame.onload=prepareFeatureFrame;frame.src=path}
+function closeFeature(){openTab(activeTab)}
+function prepareFeatureFrame(){const frame=document.getElementById('featureFrame');try{const doc=frame.contentDocument;if(!doc)return;let style=doc.getElementById('app-embedded-style');if(!style){style=doc.createElement('style');style.id='app-embedded-style';style.textContent='html,body{min-height:100%;height:auto}body>header{display:none!important}main{max-width:100%!important;width:100%!important;margin:0!important;padding:14px 12px 28px!important}';doc.head.appendChild(style)}doc.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href')||'';if(href==='index.html'||href.endsWith('/index.html')){e.preventDefault();e.stopPropagation();closeFeature()}},true)}catch(e){console.warn('Feature frame setup:',e)}}
+
 function toggleTheme(){document.body.classList.toggle('light')}
 function pressCalc(v){const s=document.getElementById('screen');if(s.value==='0'||s.value==='Error')s.value=v;else s.value+=v}
 function clearCalc(){document.getElementById('screen').value='0'}
