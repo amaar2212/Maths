@@ -29,13 +29,25 @@ button,input,select{font:inherit}button{cursor:pointer}
 .setting-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 a{color:var(--accent)}
 @media(min-width:700px){.grid{grid-template-columns:minmax(0,1fr)!important}.welcome h1{font-size:34px}.bottom-nav{left:50%;transform:translateX(-50%);width:min(100%,1000px);margin:0;border-radius:0}}
+
+.dash-greeting{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 18px}.eyebrow{font-size:10px;letter-spacing:2px;color:#8fa5c4;font-weight:700}.dash-greeting h1{font-size:23px;margin:8px 0}.dash-greeting p{margin:0;color:var(--muted);font-size:13px}.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#283b5b;color:#75bdff;font-weight:800;font-size:22px;border:1px solid #405578}
+.level-card{background:linear-gradient(135deg,#1b2340,#202642);border:1px solid #343b5b;border-radius:19px;padding:18px;margin-bottom:14px}.level-top{display:flex;justify-content:space-between;align-items:center}.level-tag{font-size:10px;letter-spacing:1px;color:#9ebaff;font-weight:800}.level-top h2{margin:6px 0;font-size:22px}.level-top p{margin:0;color:#aab4ca;font-size:12px}.xp-badge{background:#34334a;color:#ffd45a;border-radius:20px;padding:9px 12px;font-size:12px;font-weight:700}.progress-head{display:flex;justify-content:space-between;font-size:11px;color:#b6c0d3;margin:20px 0 8px}.progress-track,.mini-track{height:7px;background:#30334e;border-radius:20px;display:block;overflow:hidden}.progress-track span{display:block;height:100%;background:#4c9cff;border-radius:20px}.streak-line{font-size:12px;color:#ffb34d;margin-top:15px}.streak-line span{float:right;color:#aab4ca}.continue-card{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:linear-gradient(100deg,#368ff0,#438fe0);border:0;border-radius:16px;padding:16px;color:white;margin:0 0 14px;box-shadow:0 7px 22px #2378d344}.continue-card .play{font-size:19px}.continue-card span:nth-child(2){flex:1}.continue-card b,.continue-card small{display:block}.continue-card b{font-size:17px}.continue-card small{font-size:11px;opacity:.85;margin-top:4px}.continue-card strong{font-size:25px}.quick-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.quick-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 10px;text-align:center;color:var(--text)}.quick-icon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0 auto 9px;font-size:20px}.orange{background:#49372b;color:#ff9c28}.gold{background:#4a4028;color:#ffd04c}.quick-card b,.quick-card small{display:block}.quick-card small{font-size:11px;color:var(--muted);margin-top:5px}.dash-section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 10px}.dash-section-head h2{font-size:18px;margin:0}.dash-section-head button{background:none;color:#61aaff;padding:5px;font-size:12px}.practice-list{display:grid;gap:10px}.practice-item{display:flex;align-items:center;gap:13px;width:100%;background:#191f37;border:1px solid #2c3450;border-radius:15px;padding:14px;text-align:left;color:#f3f5ff}.topic-dot{width:4px;height:50px;border-radius:5px;flex:none}.topic-dot.blue{background:#459bff}.topic-dot.purple{background:#a66aff}.topic-dot.pink{background:#ff6a9d}.practice-item>span{flex:1}.practice-item b,.practice-item small{display:block}.practice-item small{color:#9faac2;font-size:11px;margin:5px 0 8px}.practice-item em{font-size:12px;color:#62aaff;font-style:normal}.mini-track{height:5px}.mini-track i{display:block;width:0;height:100%;background:#579fff}.grid{gap:10px!important}.tile{border-radius:14px!important;border:1px solid var(--line)!important}.bottom-nav{grid-template-columns:repeat(5,1fr)!important;background:#171b31!important;border-top:1px solid #30364f!important}.nav-btn{color:#858ba2!important}.nav-btn.active{color:#4c9cff!important}
 </style></head>
 <body>
 <header><div class="brand">AMAAR MATH HUB<small>LEARN • PRACTISE • MASTER</small></div><div style="font-size:21px">📐</div></header>
 <main>
 <section id="home" class="view active">
-<div class="welcome"><h1>Welcome to Math Hub 👋</h1><p>Your mathematics learning space — from basics to advanced.</p></div>
-<h2 class="section-title">Explore Mathematics</h2>
+<div class="dash-greeting"><div><div class="eyebrow">WELCOME BACK</div><h1>Good evening, Amaar 👋</h1><p>Your maths journey continues here.</p></div><div class="avatar">A</div></div>
+<div class="level-card"><div class="level-top"><div><span class="level-tag">LEVEL 1</span><h2>Beginner</h2><p>Keep learning to level up!</p></div><div class="xp-badge">⭐ 0 XP</div></div><div class="progress-head"><span>Daily learning goal</span><b>0 / 30 min</b></div><div class="progress-track"><span style="width:0%"></span></div><div class="streak-line">🔥 0 day streak <span>Start your streak today</span></div></div>
+<button class="continue-card" onclick="location.href='trigonometry.html'"><span class="play">▶</span><span><b>Continue Learning</b><small>Pick up where you left off</small></span><strong>›</strong></button>
+<div class="quick-pair"><button class="quick-card" onclick="openTab('topics')"><span class="quick-icon orange">↻</span><b>Topics</b><small>Explore lessons</small></button><button class="quick-card" onclick="location.href='exam.html'"><span class="quick-icon gold">🏆</span><b>Daily Challenge</b><small>Test your skills</small></button></div>
+<div class="dash-section-head"><h2>🔥 Needs Practice</h2><button onclick="openTab('topics')">See all ›</button></div>
+<div class="practice-list">
+<button class="practice-item" onclick="location.href='algebra.html'"><i class="topic-dot blue"></i><span><b>Algebra</b><small>Identities & equations</small><span class="mini-track"><i></i></span></span><em>Start ›</em></button>
+<button class="practice-item" onclick="location.href='trigonometry.html'"><i class="topic-dot purple"></i><span><b>Trigonometry</b><small>Ratios & identities</small><span class="mini-track"><i></i></span></span><em>Start ›</em></button>
+<button class="practice-item" onclick="location.href='geometry.html'"><i class="topic-dot pink"></i><span><b>Geometry</b><small>Shapes & theorems</small><span class="mini-track"><i></i></span></span><em>Start ›</em></button>
+</div>
+<div class="dash-section-head"><h2>📚 Explore Mathematics</h2><button onclick="openTab('topics')">All topics ›</button></div>
 <div class="grid">
 <button class="tile" onclick="location.href='trigonometry.html'"><span class="emoji">📘</span><b>Trigonometry</b><p>Class 9–12 formulas</p></button>
 <button class="tile" onclick="location.href='algebra.html'"><span class="emoji">📗</span><b>Algebra</b><p>Identities and equations</p></button>
@@ -44,7 +56,7 @@ a{color:var(--accent)}
 <button class="tile" onclick="openTab('topics')"><span class="emoji">📊</span><b>Statistics</b><p>Data and probability</p></button>
 <button class="tile" onclick="location.href='calculus.html'"><span class="emoji">∫</span><b>Calculus</b><p>Limits, derivatives, integrals</p></button>
 </div>
-<div class="panel"><h2>⚡ Quick Formula</h2><div class="formula">sin²θ + cos²θ = 1</div><div class="formula">(a+b)² = a² + 2ab + b²</div><div class="formula">Area of circle = πr²</div></div>
+<div class="panel"><h2>⚡ Formula of the Day</h2><div class="formula">sin²θ + cos²θ = 1</div></div>
 </section>
 <section id="topics" class="view">
 <h1>📚 All Topics</h1><p class="muted">Choose a topic to start learning.</p>
@@ -72,10 +84,14 @@ a{color:var(--accent)}
 </div></section>
 </main>
 <nav class="bottom-nav">
-<button class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Home</button>
+<button class="nav-btn active" onclick="setNav(this);window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Home</button>
+<button class="nav-btn" onclick="setNav(this);openTab('topics')"><span>◫</span>Topics</button>
+<button class="nav-btn" onclick="setNav(this);location.href='exam.html'"><span>▶</span>Practice</button>
+<button class="nav-btn" onclick="setNav(this);location.href='planner.html'"><span>▥</span>Progress</button>
+<button class="nav-btn" onclick="setNav(this);openTab('settings')"><span>●</span>Profile</button>
 </nav>
 <script>
-function openTab(name){document.getElementById(name)?.scrollIntoView({behavior:'smooth',block:'start'})}
+function setNav(el){document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}\nfunction openTab(name){document.getElementById(name)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function toggleTheme(){document.body.classList.toggle('light')}
 function pressCalc(v){const s=document.getElementById('screen');if(s.value==='0'||s.value==='Error')s.value=v;else s.value+=v}
 function clearCalc(){document.getElementById('screen').value='0'}
