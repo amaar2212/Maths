@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071226"><title>My Maths Success Plan | AMAAR MATH HUB</title>
+<style>
+:root{--bg:#07111f;--panel:#101d30;--panel2:#17263b;--text:#f1f5f9;--muted:#9aabc0;--accent:#38bdf8;--line:#26374d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;padding:16px;line-height:1.5}
+.wrap{max-width:760px;margin:auto}.hero{padding:20px;border-radius:18px;background:linear-gradient(135deg,#075985,#4338ca);margin-bottom:14px}.hero h1{margin:0 0 6px;font-size:24px}.hero p{margin:0;color:#e0f2fe;font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:17px;margin:0 0 12px}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit}
+textarea{min-height:105px;resize:vertical}.btn{border:0;border-radius:10px;padding:12px 15px;background:#0369a1;color:white;font-weight:700;width:100%;margin-top:12px}.btn.secondary{background:#26374d}.btn.green{background:#15803d}.btn.red{background:#991b1b}
+.note{color:var(--muted);font-size:12px}.status{padding:13px;border-radius:12px;background:#382f1c;border:1px solid #6b5425;color:#fde68a;font-size:13px}.strategy{border:1px solid var(--line);border-radius:13px;padding:13px;margin:10px 0;background:var(--panel2)}.strategy h3{font-size:15px;margin:0 0 5px}.strategy p{font-size:12px;color:var(--muted);margin:0 0 8px}.strategy ul{margin:6px 0 0;padding-left:19px;font-size:13px}.strategy .choose{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}.strategy input{width:auto}.hidden{display:none!important}.tag{display:inline-block;border-radius:20px;padding:4px 8px;background:#173d54;color:#7dd3fc;font-size:11px;margin-bottom:8px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+</style></head>
+<body><div class="wrap">
+<div class="hero"><div class="tag">AMAAR MATH HUB</div><h1>🎯 My Maths Success Plan</h1><p>Tell us which chapter you want to master. Get a personal learning plan.</p></div>
+<div class="panel" id="studentForm">
+<h2>📝 Tell us your goal</h2>
+<label for="studentName">Your name</label><input id="studentName" placeholder="Enter your name">
+<label for="className">Your class</label><select id="className"><option value="">Select class</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select>
+<label for="topic">Chapter / Topic</label><input id="topic" placeholder="e.g. Mensuration, Algebra, Trigonometry">
+<label for="language">Preferred language</label><select id="language"><option>Hindi</option><option>English</option><option>Hinglish</option></select>
+<label for="dailyTime">Daily study time</label><select id="dailyTime"><option>30 minutes</option><option>45 minutes</option><option>1 hour</option><option>2 hours</option></select>
+<label for="goal">Describe your problem in your own words</label><textarea id="goal" placeholder="Example: Mujhe Class 10 Mensuration bilkul basic se seekhna hai. Formulas yaad nahi rehte aur questions solve nahi hote."></textarea>
+<button class="btn" onclick="submitRequest()">Submit my request</button>
+<p class="note">Your request will be reviewed. Your plan will not appear until the admin selects and approves one strategy.</p>
+</div>
+<div class="panel hidden" id="waiting"><div class="status">⏳ Your request has been submitted. Five strategy options are being prepared for admin review. Please wait — your selected plan will appear here only after admin approval.</div><p class="note" id="requestSummary"></p><button class="btn secondary" onclick="showStudentPlan()">Check plan status</button></div>
+<div class="panel hidden" id="studentPlan"></div>
+<hr>
+<div class="panel" id="adminGate">
+<h2>🔐 Admin review</h2><p class="note">Demo review area for testing the selection workflow. This is not protected by real admin login yet.</p>
+<button class="btn secondary" onclick="openAdmin()">Open admin review</button>
+</div>
+<div class="panel hidden" id="adminPanel"><h2>📋 Admin: choose ONE strategy</h2><p class="note">Five draft strategies are shown below. Select exactly one and approve it for the student.</p><div id="adminRequest"></div><div id="strategyChoices"></div><button class="btn green" onclick="approveSelected()">YES — Approve selected strategy</button><button class="btn red" onclick="rejectRequest()">NO — Reject request</button><button class="btn secondary" onclick="closeAdmin()">Close admin review</button></div>
+</div>
+<script>
+const KEY='amh_strategy_request_v1';
+function getRequest(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function setRequest(v){localStorage.setItem(KEY,JSON.stringify(v))}
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function buildStrategies(topic,cls,time){
+ const t=escapeHTML(topic),c=escapeHTML(cls),d=escapeHTML(time);
+ return [
+ {name:'Foundation First',desc:'Build concepts from the very beginning.',days:'10 days',tasks:['Learn definitions and basic concepts of '+t+'.','Study one small concept at a time with worked examples.','Practise 8 easy questions daily.','Take a short concept check every two days.']},
+ {name:'Formula & Practice Mastery',desc:'Best when formulas and their use are the main problem.',days:'7 days',tasks:['Create a formula sheet for '+t+'.','Understand when and why each formula is used.','Solve 5 direct and 5 application questions daily.','Revise formulas using flashcards.']},
+ {name:'Mistake-Fixing Strategy',desc:'Find repeated errors and remove them step by step.',days:'8 days',tasks:['Attempt a diagnostic set on '+t+'.','Group mistakes: concept, formula, calculation or question reading.','Practise questions only from weak mistake types.','Redo incorrect questions without seeing solutions.']},
+ {name:'Visual & Example-Based Learning',desc:'Learn through diagrams, real-life examples and solved questions.',days:'9 days',tasks:['Connect '+t+' to everyday examples.','Draw and label diagrams wherever useful.','Study 3 solved examples and explain each step.','Practise diagram-based and word problems.']},
+ {name:'Exam & Challenge Strategy',desc:'Move from basics to exam-level questions in stages.',days:'12 days',tasks:['Revise key concepts and formulas of '+t+'.','Practise easy, medium and difficult questions in order.','Solve selected school-exam and previous-year questions.','Take a timed chapter test and review every error.']}
+ ].map(s=>({...s,days:s.days,meta:c+' • '+d+' per day'}));
+}
+function submitRequest(){
+ const name=document.getElementById('studentName').value.trim(),cls=document.getElementById('className').value,topic=document.getElementById('topic').value.trim(),goal=document.getElementById('goal').value.trim(),language=document.getElementById('language').value,time=document.getElementById('dailyTime').value;
+ if(!name||!cls||!topic||!goal){alert('Please fill name, class, topic and your problem.');return}
+ const req={name,cls,topic,goal,language,time,status:'pending',strategies:buildStrategies(topic,cls,time),selected:-1,created:new Date().toISOString()};
+ setRequest(req);document.getElementById('studentForm').classList.add('hidden');document.getElementById('waiting').classList.remove('hidden');document.getElementById('requestSummary').textContent='Request: '+name+' • '+cls+' • '+topic; 
+}
+function showStudentPlan(){
+ const r=getRequest(),box=document.getElementById('studentPlan');box.classList.remove('hidden');
+ if(!r){box.innerHTML='<p>No request found on this device.</p>';return}
+ if(r.status==='approved'&&r.selected>=0){const s=r.strategies[r.selected];box.innerHTML='<h2>🎉 Your approved Maths Success Plan</h2><p class="note">'+escapeHTML(r.topic)+' • '+escapeHTML(r.cls)+' • '+escapeHTML(s.name)+'</p><p>'+escapeHTML(s.desc)+'</p><b>Duration: '+escapeHTML(s.days)+'</b><ol>'+s.tasks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ol><p class="note">Follow the tasks in order. Re-test yourself after completing the plan.</p>';document.getElementById('waiting').classList.add('hidden')}
+ else if(r.status==='rejected'){box.innerHTML='<div class="status">Your request was not approved. Please review your goal and submit a new request.</div>';document.getElementById('waiting').classList.add('hidden')}
+ else{box.innerHTML='<div class="status">⏳ Your plan is still waiting for admin approval. Please check again later.</div>'}
+}
+function openAdmin(){
+ const r=getRequest();document.getElementById('adminPanel').classList.remove('hidden');
+ if(!r){document.getElementById('adminRequest').innerHTML='<p class="note">No student request is stored on this device yet.</p>';document.getElementById('strategyChoices').innerHTML='';return}
+ document.getElementById('adminRequest').innerHTML='<p><b>'+escapeHTML(r.name)+'</b> • '+escapeHTML(r.cls)+' • '+escapeHTML(r.topic)+'</p><p class="note">Language: '+escapeHTML(r.language)+' | Daily time: '+escapeHTML(r.time)+'</p><p>'+escapeHTML(r.goal)+'</p>';
+ document.getElementById('strategyChoices').innerHTML=r.strategies.map((s,i)=>'<div class="strategy"><h3>Option '+(i+1)+': '+escapeHTML(s.name)+'</h3><p>'+escapeHTML(s.desc)+' • '+escapeHTML(s.days)+'</p><ul>'+s.tasks.map(x=>'<li>'+escapeHTML(x)+'</li>').join('')+'</ul><label class="choose"><input type="radio" name="selectedStrategy" value="'+i+'"> Select this strategy</label></div>').join('');
+}
+function approveSelected(){const r=getRequest(),picked=document.querySelector('input[name="selectedStrategy"]:checked');if(!r){alert('No request found.');return}if(!picked){alert('Please select exactly one strategy.');return}r.selected=Number(picked.value);r.status='approved';setRequest(r);alert('Selected strategy approved.');closeAdmin();showStudentPlan()}
+function rejectRequest(){const r=getRequest();if(!r)return;r.status='rejected';setRequest(r);alert('Request rejected.');closeAdmin();showStudentPlan()}
+function closeAdmin(){document.getElementById('adminPanel').classList.add('hidden')}
+window.addEventListener('DOMContentLoaded',()=>{const r=getRequest();if(r){document.getElementById('studentForm').classList.add('hidden');document.getElementById('waiting').classList.remove('hidden');document.getElementById('requestSummary').textContent='Request: '+r.name+' • '+r.cls+' • '+r.topic;if(r.status!=='pending')showStudentPlan()}});
+</script></body></html>
