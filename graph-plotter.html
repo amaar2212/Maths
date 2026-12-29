@@ -1,7 +1,70 @@
-<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graph Plotter</title><style>
-:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:16px;background:#07111f;color:#f1f5f9;font:15px Arial;max-width:850px;margin:auto}h1{font-size:24px}.muted{color:#9aabc0;line-height:1.5}.panel{background:#101d30;border:1px solid #26374d;border-radius:16px;padding:14px;margin:12px 0}input,select,button{font:inherit;border-radius:10px;padding:11px;border:1px solid #33465f;background:#17263b;color:#fff}input{width:100%;margin:7px 0}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.primary{background:#0369a1;border:0}canvas{width:100%;height:310px;background:#f8fafc;border-radius:12px;display:block}small{color:#9aabc0}
-</style></head><body><h1>📈 Graph Plotter</h1><p class="muted">Enter an equation in x and see its 2D graph. Examples: x^2, 2*x+1, sin(x), cos(x), sqrt(x).</p><section class="panel"><label>Equation y = f(x)</label><input id="expr" value="x^2" autocomplete="off"><div class="row"><div><small>X minimum</small><input id="xmin" type="number" value="-10"></div><div><small>X maximum</small><input id="xmax" type="number" value="10"></div></div><div class="row"><button class="primary" id="plot">Plot graph</button><button id="reset">Reset</button></div><p class="muted" id="status">Use ^ for powers and * for multiplication.</p></section><section class="panel"><canvas id="graph" width="900" height="480"></canvas></section><section class="panel"><b>Supported functions</b><p class="muted">sin(x), cos(x), tan(x), sqrt(x), abs(x), log(x), exp(x), x^2, x^3 and basic + − × ÷.</p><small>Tip: Trigonometric functions use radians. This is a learning plotter, not a symbolic algebra system.</small></section><script>
-const cv=document.getElementById('graph'),ctx=cv.getContext('2d');function draw(){const expr=document.getElementById('expr').value.trim().replace(/\^/g,'**');const lo=Number(document.getElementById('xmin').value),hi=Number(document.getElementById('xmax').value),status=document.getElementById('status');if(!expr||!Number.isFinite(lo)||!Number.isFinite(hi)||hi<=lo){status.textContent='Please enter a valid equation and X range.';return}let fn;try{fn=new Function('x','with(Math){return '+expr+'}');if(!Number.isFinite(fn((lo+hi)/2))&&Number.isNaN(fn((lo+hi)/2)))throw Error()}catch(e){status.textContent='Equation not recognised. Check brackets and operators.';return}
-const W=cv.width,H=cv.height,midY=H/2,scaleX=W/(hi-lo);let vals=[];for(let i=0;i<W;i++){let x=lo+i/scaleX,y;try{y=fn(x)}catch(e){y=NaN}vals.push(Number.isFinite(y)&&Math.abs(y)<1e5?y:NaN)}let finite=vals.filter(Number.isFinite),max=Math.max(5,...finite.map(Math.abs));let scaleY=(H*.42)/max;ctx.clearRect(0,0,W,H);ctx.strokeStyle='#d5dde8';ctx.lineWidth=1;for(let i=0;i<=10;i++){let x=i*W/10,y=i*H/10;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.strokeStyle='#475569';ctx.lineWidth=2;ctx.beginPath();let y0=midY;let x0=Math.max(0,Math.min(W,-lo*scaleX));ctx.moveTo(0,y0);ctx.lineTo(W,y0);ctx.moveTo(x0,0);ctx.lineTo(x0,H);ctx.stroke();ctx.strokeStyle='#0284c7';ctx.lineWidth=3;ctx.beginPath();let started=false;vals.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return}let y=midY-v*scaleY;if(y< -H||y>2*H){started=false;return}if(!started){ctx.moveTo(i,y);started=true}else ctx.lineTo(i,y)});ctx.stroke();status.textContent='Showing y = '+document.getElementById('expr').value+' · X range '+lo+' to '+hi}
-document.getElementById('plot').onclick=draw;document.getElementById('reset').onclick=()=>{document.getElementById('expr').value='x^2';document.getElementById('xmin').value=-10;document.getElementById('xmax').value=10;draw()};draw();
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f"><title>Graph Learning Lab — AMAAR MATH HUB</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101d30;--panel2:#17263b;--line:#33465f;--text:#f1f5f9;--muted:#9aabc0;--accent:#38bdf8}
+*{box-sizing:border-box}body{margin:0;padding:16px;background:var(--bg);color:var(--text);font:15px Arial,sans-serif;max-width:900px;margin:auto}
+h1{font-size:24px;margin:8px 0}.muted{color:var(--muted);line-height:1.5}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+input,button{font:inherit;border-radius:10px;padding:11px;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+input{width:100%;margin:7px 0}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1;min-width:100px}.primary{background:#0369a1;border:0}
+.presets{display:flex;gap:8px;flex-wrap:wrap}.presets button{font-size:13px;padding:9px 11px}
+canvas{width:100%;height:320px;background:#f8fafc;border-radius:12px;display:block;touch-action:pan-y}
+.range{display:grid;grid-template-columns:1fr 1fr;gap:12px}.range label{font-size:13px;color:var(--muted)}input[type=range]{padding:0;accent-color:#38bdf8}
+@media(max-width:420px){body{padding:11px}.range{grid-template-columns:1fr}.panel{padding:12px}}
+</style></head><body>
+<h1>📈 Graph Learning Lab</h1>
+<p class="muted">Create a graph, change its equation and parameters, and see how the line or curve moves. Learn coordinates and the X-axis/Y-axis visually.</p>
+<section class="panel">
+<b>Try a graph</b><p class="muted">Choose an example or enter your own equation. Use x as the variable.</p>
+<div class="presets">
+<button type="button" data-eq="2*x+1">Straight line</button><button type="button" data-eq="x^2">Parabola</button><button type="button" data-eq="x^3">Cubic</button><button type="button" data-eq="sin(x)">Sine wave</button><button type="button" data-eq="abs(x)">Absolute value</button>
+</div>
+<label for="expr">Equation: y = f(x)</label><input id="expr" value="2*x+1" autocomplete="off" spellcheck="false">
+<div class="range">
+<label>Slope / multiplier (m): <b id="mVal">2</b><input id="m" type="range" min="-5" max="5" step="0.5" value="2"></label>
+<label>Y-intercept (b): <b id="bVal">1</b><input id="b" type="range" min="-10" max="10" step="1" value="1"></label>
+</div>
+<div class="row"><div><small class="muted">X minimum</small><input id="xmin" type="number" value="-10"></div><div><small class="muted">X maximum</small><input id="xmax" type="number" value="10"></div></div>
+<div class="row"><button class="primary" id="plot" type="button">Update graph</button><button id="reset" type="button">Reset</button></div>
+<p class="muted" id="status" aria-live="polite">For straight lines, y = mx + b. Change m and b to see what happens.</p>
+</section>
+<section class="panel"><b>Your graph</b><p class="muted">Tap or click anywhere on the graph to estimate its coordinates.</p><canvas id="graph" width="900" height="520" aria-label="Coordinate graph"></canvas><p id="point" class="muted">Selected point: none</p></section>
+<section class="panel"><b>Understand the graph</b>
+<ul class="muted"><li><b>X-axis:</b> horizontal line; shows the input value.</li><li><b>Y-axis:</b> vertical line; shows the output value.</li><li><b>Origin (0, 0):</b> where both axes meet.</li><li><b>Slope:</b> how steep a straight line is. Positive rises; negative falls.</li><li><b>Y-intercept:</b> where the line crosses the Y-axis.</li></ul>
+<p class="muted">Supported: +, -, *, /, powers using ^, sin, cos, tan, sqrt, abs, log and exp. Trigonometric functions use radians. Avoid typing untrusted code; this tool is for learning graphs, not symbolic algebra.</p>
+</section>
+<script>
+const canvas=document.getElementById('graph'),ctx=canvas.getContext('2d');
+const $=id=>document.getElementById(id);
+let lastRange={lo:-10,hi:10,ymax:10};
+function safeFunction(raw){
+ const expr=raw.trim().replace(/\^/g,'**');
+ if(!expr||!/^[0-9xX+\-*/().,\s*a-zA-Z_]+$/.test(expr))throw Error('Use numbers, x, operators and supported math functions only.');
+ if(/\b(?:window|document|globalThis|constructor|Function|eval|fetch|alert|prompt|import)\b/i.test(expr))throw Error('Unsupported expression.');
+ const fn=new Function('x','with(Math){return ('+expr+')}');
+ return x=>{const y=fn(x);return typeof y==='number'&&Number.isFinite(y)?y:NaN};
+}
+function draw(){
+ const raw=$('expr').value,lo=Number($('xmin').value),hi=Number($('xmax').value),status=$('status');
+ if(!Number.isFinite(lo)||!Number.isFinite(hi)||hi<=lo){status.textContent='Enter a valid X range. Maximum must be greater than minimum.';return}
+ let fn;try{fn=safeFunction(raw)}catch(e){status.textContent=e.message;return}
+ const W=canvas.width,H=canvas.height,vals=[];
+ for(let i=0;i<W;i++){const x=lo+i*(hi-lo)/(W-1);let y;try{y=fn(x)}catch(e){y=NaN}vals.push(Math.abs(y)<1e5?y:NaN)}
+ const finite=vals.filter(Number.isFinite);if(!finite.length){status.textContent='No visible values in this range. Try another equation or X range.';return}
+ const ymax=Math.max(5,Math.ceil(Math.max(...finite.map(Math.abs))*1.15));lastRange={lo,hi,ymax};
+ const px=x=>(x-lo)/(hi-lo)*W,py=y=>H/2-y/(2*ymax)*H;
+ ctx.clearRect(0,0,W,H);ctx.strokeStyle='#dbe3ed';ctx.lineWidth=1;
+ for(let i=0;i<=10;i++){const x=i*W/10,y=i*H/10;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ ctx.strokeStyle='#334155';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,py(0));ctx.lineTo(W,py(0));ctx.moveTo(px(0),0);ctx.lineTo(px(0),H);ctx.stroke();
+ ctx.fillStyle='#334155';ctx.font='15px Arial';ctx.fillText('X',W-22,py(0)-8);ctx.fillText('Y',px(0)+8,18);ctx.fillText('0',px(0)+6,py(0)+17);
+ ctx.strokeStyle='#0284c7';ctx.lineWidth=3;ctx.beginPath();let started=false;
+ vals.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return}const y=py(v);if(y< -H||y>2*H){started=false;return}if(!started){ctx.moveTo(i,y);started=true}else ctx.lineTo(i,y)});ctx.stroke();
+ status.textContent='Showing y = '+raw+' · X range '+lo+' to '+hi+' · Y range approximately −'+ymax+' to '+ymax;
+}
+$('plot').addEventListener('click',draw);
+$('m').addEventListener('input',()=>{$('mVal').textContent=$('m').value;$('expr').value=$('m').value+'*x+'+$('b').value;draw()});
+$('b').addEventListener('input',()=>{$('bVal').textContent=$('b').value;$('expr').value=$('m').value+'*x+'+$('b').value;draw()});
+document.querySelectorAll('[data-eq]').forEach(btn=>btn.addEventListener('click',()=>{$('expr').value=btn.dataset.eq;draw()}));
+$('reset').addEventListener('click',()=>{$('expr').value='2*x+1';$('m').value=2;$('b').value=1;$('mVal').textContent='2';$('bVal').textContent='1';$('xmin').value=-10;$('xmax').value=10;draw()});
+canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*canvas.width,cy=(e.clientY-r.top)/r.height*canvas.height;const x=lastRange.lo+cx/canvas.width*(lastRange.hi-lastRange.lo),y=(canvas.height/2-cy)/(canvas.height/2)*lastRange.ymax;$('point').textContent='Selected point: approximately ('+x.toFixed(2)+', '+y.toFixed(2)+')'});
+draw();
 </script></body></html>
