@@ -1,0 +1,16 @@
+/* AMAAR MATH HUB — MIDNIGHT NEON THEME */
+:root{--bg:#171020;--panel:#21152e;--panel2:#2b1b3b;--text:#f7f1ff;--muted:#b9a9ca;--accent:#b997ff;--line:#49345f;color-scheme:dark}
+html,body{background:#171020!important;color:#f7f1ff!important}
+body{background:radial-gradient(ellipse at 15% 0%,#32134c 0%,#171020 48%,#100b18 100%)!important}
+header,.bottom-nav,nav{background:#21152e!important;border-color:#49345f!important;color:#f7f1ff!important}
+.brand,a,.nav-btn.active,.section-title,.eyebrow{color:#b997ff!important}
+.panel,.tile,.quick-card,.stats,.tip,.card,.box,.feature-card,.content-card{background:#21152e!important;border-color:#49345f!important;color:#f7f1ff!important}
+input,select,textarea,.search,.calc-screen{background:#2b1b3b!important;border:1px solid #604477!important;color:#fff!important}
+button,.action,.btn{border-color:#68458a!important}
+.action,.calc-grid button.equal{background:linear-gradient(120deg,#6b13f5,#8b5cf6)!important;color:#fff!important}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #00f575!important;outline-offset:3px}
+.progress-track span,.mini-track i{background:linear-gradient(90deg,#6b13f5,#00f575)!important}
+.welcome,.continue-card{background:linear-gradient(120deg,#4c168e,#6b13f5 65%,#00a85a)!important}
+.level-card,.motivation-card,.streak-widget{border-color:#604477!important}
+.quick-card:active,.tile:active{border-color:#00f575!important;transform:translateY(-1px)}
+::selection{background:#6b13f5;color:white}
