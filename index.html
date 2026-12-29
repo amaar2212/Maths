@@ -68,12 +68,29 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
  .bottom-nav{border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:18px 18px 0 0}
 }
 @media(max-width:380px){.brand{font-size:17px}.brand small{font-size:9px}.nav-btn{font-size:10px}.home-feature-grid{gap:8px}.home-feature-grid .quick-card{min-height:88px}}
+
+.name-overlay{position:fixed;inset:0;z-index:1000;background:#020817dd;display:none;align-items:center;justify-content:center;padding:22px}
+.name-overlay.show{display:flex}.name-card{width:100%;max-width:360px;background:#14243a;border:1px solid #344761;border-radius:20px;padding:23px;color:#f1f5f9;box-shadow:0 20px 70px #0009}
+.name-card h2{margin:0 0 8px;font-size:22px}.name-card p{color:#b6c5d8;font-size:13px;line-height:1.5;margin:0 0 17px}
+.name-card input{width:100%;padding:13px;border-radius:11px;border:1px solid #405578;background:#0b1728;color:white;outline:none;margin-bottom:12px}
+.name-card button{width:100%;padding:13px;border:0;border-radius:11px;background:#0284c7;color:white;font-weight:700}
+.name-note{font-size:10px!important;margin:12px 0 0!important;color:#91a5bd!important}
 </style></head>
 <body>
+
+<div id="nameOverlay" class="name-overlay" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+ <div class="name-card">
+  <h2 id="nameTitle">Welcome to AMAAR MATH HUB 👋</h2>
+  <p>Apna naam enter karo. Hum isi naam se aapko welcome karenge.</p>
+  <input id="studentNameInput" type="text" maxlength="30" autocomplete="given-name" placeholder="Enter your name">
+  <button type="button" onclick="saveStudentName()">Continue</button>
+  <p class="name-note">Naam sirf is browser/device par save hoga. Ye login ya identity verification nahi hai.</p>
+ </div>
+</div>
 <header><div class="brand">AMAAR MATH HUB<small>LEARN • PRACTISE • MASTER</small></div></header>
 <main>
 <section id="home" class="view active">
-<div class="dash-greeting"><div><div class="eyebrow">WELCOME STUDENT</div><h1 id="studentGreeting">Good morning, Student 👋</h1><p>Your maths journey continues here.</p></div><div class="avatar">S</div></div>
+<div class="dash-greeting"><div><div class="eyebrow">WELCOME STUDENT</div><h1 id="studentGreeting">Good morning, Student 👋</h1><p>Your maths journey continues here.</p></div><div class="avatar" id="studentAvatar">S</div></div>
 <div class="level-card compact-level"><div class="level-top"><div><span class="level-tag">LEVEL 1</span><h2>Beginner</h2><p>Keep learning to level up!</p></div><div class="xp-badge">⭐ 0 XP</div></div><div class="progress-head"><span>Daily learning goal</span><b>0 / 30 min</b></div><div class="progress-track"><span style="width:0%"></span></div></div>
 <div class="dash-section-head compact-heading"><h2>🚀 Learn & Practice</h2></div>
 <div class="home-feature-grid">
@@ -129,6 +146,7 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
 </div></section>
 
 <section id="settings" class="view"><h1>⚙️ Settings</h1><div class="panel">
+<div class="setting-row"><div><b>Your name</b><div class="muted" id="savedNameLabel">Set your display name</div></div><button class="action" onclick="editStudentName()">Change</button></div>
 <div class="setting-row"><div><b>Appearance</b><div class="muted">Switch light and dark mode</div></div><button class="action" onclick="toggleTheme()">Toggle theme</button></div>
 <div class="setting-row"><div><b>About</b><div class="muted">AMAAR MATH HUB</div></div><span>v1.1</span></div>
 <div class="setting-row"><div><b>Website source</b><div class="muted">View project on GitHub</div></div><a href="https://github.com/amaar2212/Maths" target="_blank">Open ↗</a></div>
@@ -145,7 +163,11 @@ body>main{flex:1 1 auto;height:calc(100dvh - 64px - 68px - env(safe-area-inset-b
 </nav>
 <script>
 let activeTab='home';
-(function(){const h=new Date().getHours();const greeting=h<12?'Good morning':h<17?'Good afternoon':'Good evening';const el=document.getElementById('studentGreeting');if(el)el.textContent=greeting+', Student 👋';})();
+function renderStudentName(){const name=(localStorage.getItem('amahub_student_name')||'').trim()||'Student';const h=new Date().getHours();const greeting=h<12?'Good morning':h<17?'Good afternoon':'Good evening';const el=document.getElementById('studentGreeting');if(el)el.textContent=greeting+', '+name+' 👋';const avatar=document.getElementById('studentAvatar');if(avatar)avatar.textContent=name.charAt(0).toUpperCase();const label=document.getElementById('savedNameLabel');if(label)label.textContent=name==='Student'?'Set your display name':'Currently: '+name;}
+function showNameEditor(){const overlay=document.getElementById('nameOverlay');const input=document.getElementById('studentNameInput');if(!overlay||!input)return;input.value=localStorage.getItem('amahub_student_name')||'';overlay.classList.add('show');setTimeout(()=>input.focus(),80);}
+function saveStudentName(){const input=document.getElementById('studentNameInput');const name=(input.value||'').trim();if(!name){input.focus();input.placeholder='Please enter your name';return;}localStorage.setItem('amahub_student_name',name);document.getElementById('nameOverlay').classList.remove('show');renderStudentName();}
+function editStudentName(){showNameEditor();}
+(function(){const name=(localStorage.getItem('amahub_student_name')||'').trim();renderStudentName();if(!name)showNameEditor();})();
 function updateActiveNav(name){const order=['home','topics','practice','progress','settings'];document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',order[i]===name))}
 function openTab(name){const target=document.getElementById(name);if(!target)return;activeTab=name;document.querySelectorAll('main > .view').forEach(v=>v.classList.remove('active'));target.classList.add('active');updateActiveNav(name);document.querySelector('main').scrollTop=0}
 function openFeature(path,title){document.getElementById('featureTitle').textContent=title;const frame=document.getElementById('featureFrame');document.querySelectorAll('main > .view').forEach(v=>v.classList.remove('active'));document.getElementById('featureView').classList.add('active');frame.onload=prepareFeatureFrame;frame.src=path}
