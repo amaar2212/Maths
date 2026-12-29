@@ -1,0 +1,1 @@
+// Lesson pages use native details elements for answer reveal.
